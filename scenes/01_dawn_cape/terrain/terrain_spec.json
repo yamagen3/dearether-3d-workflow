@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "seed": 20261230,
+  "resolution": 1025,
+  "world_size_m": 240.0,
+  "elevation": {"min_m": -6.0, "max_m": 36.0, "sea_level_m": 0, "encoding": "Y = min_m + value / 65535 * (max_m - min_m)"},
+  "outputs": {"heightmap": "heightmap_16bit.png", "surface_map": "surface_map.png", "preview": "preview_map.png"},
+  "engine_import": {
+    "image_orientation": "画素=頂点。col 0 = X -120 (西)、row 0 = Z -120 (北)。X = -120 + col * 240 / 1024、Z = -120 + row * 240 / 1024",
+    "threejs": "16bitのまま読む（ブラウザの Image/Canvas 経由は8bitに落ちるため不可。UPNG等でデコード）。surface_map は NearestFilter・色空間変換なし",
+    "ue5": "row増加=+Y_ue(南)で反転不要。1025のまま使う場合: XYスケール 23.4375、Zスケール 8.203125、Actor Z = 1500cm。ただし1025は (コンポーネント数x63+1) 等のLandscapeセクション寸法に一致せず、取込時に端の切り捨て・延長が起き得る。その場合は 1009x1009 へ双線形リサンプル（地表IDは最近傍）し XYスケール 23.809524 とする（Zは同じ）"
+  },
+  "surface_materials": [{"id": 0, "name": "water"}, {"id": 1, "name": "wet_rock"}, {"id": 2, "name": "damp_grass_soil"}, {"id": 3, "name": "wet_gravel"}, {"id": 4, "name": "weathered_wood"}],
+  "seafloor": {"depth_m": 5.5, "shelf_width_m": 13.0, "roughness_m": 0.4},
+  "landmasses": [
+    {
+      "id": "main_cape",
+      "notes": "南の丘から北端の展望崖まで続く本体。東岸は入江に面する",
+      "plateau_m": 5.5,
+      "cliff_width_m": 5.5,
+      "polygon_xz": [
+        [-170, 170],
+        [170, 170],
+        [170, 16],
+        [90, 12],
+        [64, 2],
+        [44, -1],
+        [28, -7],
+        [12, -7],
+        [5, -12],
+        [8.5, -18.5],
+        [14, -26],
+        [12.5, -35],
+        [-3, -37],
+        [-14, -30],
+        [-28, -31],
+        [-44, -19],
+        [-62, -17],
+        [-78, -6],
+        [-110, -4],
+        [-170, 6]
+      ],
+      "ridges": [
+        {
+          "id": "central_ridge",
+          "sigma_m": 19.0,
+          "points_xzh": [[-26, 70, 9.5], [-17, 40, 10.5], [-19, 26, 13.5], [-21, 10, 16.0], [-15, -4, 16.5], [-3, -15, 15.0], [9, -27, 13.8]]
+        },
+        {"id": "southwest_hills", "sigma_m": 30.0, "points_xzh": [[-110, 70, 17.0], [-75, 85, 24.0], [-30, 105, 19.0]]},
+        {"id": "southeast_hills", "sigma_m": 26.0, "points_xzh": [[25, 100, 15.0], [70, 80, 19.0], [105, 60, 13.0]]}
+      ]
+    },
+    {
+      "id": "east_spit",
+      "notes": "入江の東を低く囲う砂嘴。払暁の水平線を遮らない高さ",
+      "plateau_m": 2.4,
+      "cliff_width_m": 9.0,
+      "polygon_xz": [[170, 40], [78, 24], [82, -6], [94, -27], [107, -35], [170, -40]],
+      "ridges": []
+    },
+    {
+      "id": "lighthouse_headland",
+      "notes": "入江を挟んだ対岸の断崖",
+      "plateau_m": 12.0,
+      "cliff_width_m": 4.0,
+      "polygon_xz": [[37, -91], [42, -101], [60, -107], [90, -114], [170, -128], [170, -99], [110, -92], [78, -85], [54, -82], [41, -84]],
+      "ridges": [{"id": "headland_spine", "sigma_m": 9.0, "points_xzh": [[51, -93, 13.0], [75, -96, 14.0], [120, -105, 10.0]]}]
+    }
+  ],
+  "mounds": [
+    {"id": "reveal_knoll_south", "notes": "Act 2 で入江側を隠す岩の瘤", "center_xz": [-9.5, 3], "radius_m": 11.0, "peak_m": 22.0, "exponent": 2.6, "roughness_m": 1.4},
+    {"id": "reveal_knoll_north", "center_xz": [-4, -4], "radius_m": 9.5, "peak_m": 21.0, "exponent": 2.6, "roughness_m": 1.4},
+    {"id": "sea_stack_a", "center_xz": [-14, -62], "radius_m": 6.0, "peak_m": 5.5, "exponent": 2.0, "roughness_m": 1.4},
+    {"id": "sea_stack_b", "center_xz": [-23, -71], "radius_m": 4.5, "peak_m": 3.0, "exponent": 1.8, "roughness_m": 1.2}
+  ],
+  "pads": [
+    {"id": "lighthouse_pad", "center_xz": [51, -93], "radius_m": 4.0, "blend_m": 3.5, "height_m": 13.0},
+    {"id": "boat_pad", "center_xz": [-29, 0], "radius_m": 2.6, "blend_m": 4.0, "height_m": 15.7},
+    {"id": "cairn_pad_a", "center_xz": [-26.5, 7.5], "radius_m": 0.9, "blend_m": 1.8, "height_m": 15.5},
+    {"id": "cairn_pad_b", "center_xz": [-22, -7], "radius_m": 0.8, "blend_m": 1.8, "height_m": 15.6}
+  ],
+  "noise": {
+    "coastline": {"wavelength_m": 26.0, "octaves": 5, "gain": 0.5, "amplitude_m": 4.5},
+    "hills": {"wavelength_m": 34.0, "octaves": 6, "gain": 0.45, "amplitude_m": 2.0},
+    "rock": {"wavelength_m": 5.0, "octaves": 4, "gain": 0.5, "amplitude_m": 1.8}
+  },
+  "route": {
+    "source": "../camera_path.json",
+    "core_half_width_m": 1.15,
+    "blend_by_time": [[0, 1.5], [22, 1.6], [28, 5.0], [52, 4.0], [58, 3.0], [95, 3.0]],
+    "deck_drop_by_time": [[69.9, 0.0], [70.1, 0.08]],
+    "lead_in_m": 10.0,
+    "influence_m": 20.0
+  },
+  "rock_cutting": {"height_by_time": [[0, 6.5], [18, 6.0], [30, 0.0]], "inner_m": 1.3, "crest_m": 3.6, "shoulder_m": 7.0, "outer_m": 17.0, "roughness_m": 1.3},
+  "surface_rules": {
+    "rock_min_slope_deg": 36.0,
+    "shore_gravel_below_m": 1.2,
+    "route_strips": [
+      {"surface_id": 1, "half_width_m": 4.5, "edge_jitter_m": 2.0},
+      {"surface_id": 2, "half_width_m": 1.4, "edge_jitter_m": 0.3},
+      {"surface_id": 3, "half_width_m": 1.6, "edge_jitter_m": 0.6},
+      {"surface_id": 4, "half_width_m": 0.9, "edge_jitter_m": 0.0}
+    ]
+  },
+  "verification": {
+    "ground_tolerance_m": 0.05,
+    "landmark_tolerance_m": 0.15,
+    "walk_speed_range_mps": [0.85, 1.1],
+    "full_walk_until_s": 85.0,
+    "max_yaw_rate_deg_per_s": 12.0,
+    "walls": {"t_start": 1.0, "t_end": 22.0, "offset_m": 4.5, "min_rise_m": 3.0},
+    "reveal_landmark_id": "lighthouse",
+    "visibility": [
+      {"landmark_id": "lighthouse", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "lighthouse", "t_start": 70, "t_end": 105, "expect": "visible"},
+      {"landmark_id": "cairn_a", "t_start": 28, "t_end": 34, "expect": "visible"},
+      {"landmark_id": "rotten_boat", "t_start": 34, "t_end": 40, "expect": "visible"},
+      {"landmark_id": "cove_light_01", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "cove_light_01", "t_start": 80, "t_end": 105, "expect": "visible"},
+      {"landmark_id": "cove_light_02", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "cove_light_02", "t_start": 80, "t_end": 105, "expect": "visible"},
+      {"landmark_id": "cove_light_03", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "cove_light_03", "t_start": 80, "t_end": 105, "expect": "visible"},
+      {"landmark_id": "cove_light_04", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "cove_light_04", "t_start": 80, "t_end": 105, "expect": "visible"},
+      {"landmark_id": "cove_light_05", "t_start": 0, "t_end": 55, "expect": "hidden"},
+      {"landmark_id": "cove_light_05", "t_start": 80, "t_end": 105, "expect": "visible"}
+    ],
+    "open_horizon_azimuths_deg": [0, 10, 60, 75, 90],
+    "water_probes_xz": [[0, -60], [-60, -60], [-100, -100], [0, -110], [30, -50], [55, -40], [70, -60], [110, -65], [22, -18]]
+  }
+}

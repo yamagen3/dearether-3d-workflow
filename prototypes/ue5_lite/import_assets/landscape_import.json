@@ -1,0 +1,16 @@
+{
+  "heightmap": "heightmap_ue5_1009_16bit.png",
+  "resolution": 1009,
+  "sections_per_component": "2x2",
+  "quads_per_section": "63x63",
+  "components": "8x8",
+  "location_cm": [-12000.0, -12000.0, 1500.0],
+  "scale": [23.80952380952381, 23.80952380952381, 8.203125],
+  "layers": [
+    {"name": "wet_rock", "surface_id": 1, "weightmap": "weight_wet_rock.png"},
+    {"name": "damp_grass_soil", "surface_id": 2, "weightmap": "weight_damp_grass_soil.png"},
+    {"name": "wet_gravel", "surface_id": 3, "weightmap": "weight_wet_gravel.png"},
+    {"name": "weathered_wood", "surface_id": 4, "weightmap": "weight_weathered_wood.png"}
+  ],
+  "notes": "UE の高さ(cm) = location.z + (value - 32768) / 128 * scale.z。location はアクター原点（北西の角）"
+}

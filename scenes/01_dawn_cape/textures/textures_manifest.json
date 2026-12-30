@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "generated_at_utc": "2026-12-30T09:32:38.805007+00:00",
+  "license_policy": "CC0-1.0",
+  "materials": {
+    "wet_rock": {
+      "material_id": "wet_rock",
+      "usage": "terrain_surface_1_and_cliffs",
+      "source": "polyhaven",
+      "asset_id": "rock_face_03",
+      "asset_name": "Rock Face 03",
+      "asset_url": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "authors": {
+        "Dario Barresi": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "resolution": "2k",
+      "tiling_m": 4.5,
+      "maps": {
+        "albedo": {
+          "path": "wet_rock/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+          "size_bytes": 3814362,
+          "sha256": "644ee79df7ffbf5f6afc330b64dd3f33794bab8820915fe61ffe0c88ecfd7ece"
+        },
+        "normal_gl": {
+          "path": "wet_rock/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_face_03/rock_face_03_nor_gl_2k.png",
+          "size_bytes": 23159678,
+          "sha256": "53044f276b4f1c3041b91c7d4767bda0d75cb4b2d237f08b64eb4e95ee456a93"
+        },
+        "roughness": {
+          "path": "wet_rock/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_rough_2k.jpg",
+          "size_bytes": 2601552,
+          "sha256": "9ca3e9e196685f702328f24d66f039b72f5330fc35cf2a2c265cfa50a7916301"
+        },
+        "ao": {
+          "path": "wet_rock/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_ao_2k.jpg",
+          "size_bytes": 2645424,
+          "sha256": "c4fbf883896aed4c787cdca51ebcac40673b1b87d8b7aa35b7714075e0521a94"
+        },
+        "displacement": {
+          "path": "wet_rock/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rock_face_03/rock_face_03_disp_2k.png",
+          "size_bytes": 6047229,
+          "sha256": "3cb398fc7e958c4a1c05428dbdb124da70ac5c62dab0820c1fada48065370d2b"
+        }
+      }
+    },
+    "damp_grass_soil": {
+      "material_id": "damp_grass_soil",
+      "usage": "terrain_surface_2_ridge",
+      "source": "polyhaven",
+      "asset_id": "sparse_grass",
+      "asset_name": "Sparse Grass",
+      "asset_url": "https://polyhaven.com/a/sparse_grass",
+      "license": "CC0-1.0",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "resolution": "2k",
+      "tiling_m": 3.5,
+      "maps": {
+        "albedo": {
+          "path": "damp_grass_soil/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+          "size_bytes": 3733797,
+          "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac"
+        },
+        "normal_gl": {
+          "path": "damp_grass_soil/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/sparse_grass/sparse_grass_nor_gl_2k.png",
+          "size_bytes": 24333251,
+          "sha256": "3295cf5ca9db4ed1888d94ebf7e69295c1c6607beeb1e3bd5373c7cd20c9318e"
+        },
+        "roughness": {
+          "path": "damp_grass_soil/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_rough_2k.jpg",
+          "size_bytes": 1729786,
+          "sha256": "b023f187999956449b5f25df19f4eaae1c891f474e0a599b23d986118fe706d7"
+        },
+        "ao": {
+          "path": "damp_grass_soil/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_ao_2k.jpg",
+          "size_bytes": 3904928,
+          "sha256": "92641df46170082a9cfeb42efee5b0ae7a5f30ab2125f8d593cd8fd3daaecd7b"
+        },
+        "displacement": {
+          "path": "damp_grass_soil/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/sparse_grass/sparse_grass_disp_2k.png",
+          "size_bytes": 7172026,
+          "sha256": "ab2a2ac5ac8a9aea06f97a0cb4e06089b58ee29079c104731a4f4786c4e490cd"
+        }
+      }
+    },
+    "wet_gravel": {
+      "material_id": "wet_gravel",
+      "usage": "terrain_surface_3_trail",
+      "source": "polyhaven",
+      "asset_id": "ganges_river_pebbles",
+      "asset_name": "Ganges River Pebbles",
+      "asset_url": "https://polyhaven.com/a/ganges_river_pebbles",
+      "license": "CC0-1.0",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "resolution": "2k",
+      "tiling_m": 2.2,
+      "maps": {
+        "albedo": {
+          "path": "wet_gravel/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_diff_2k.jpg",
+          "size_bytes": 3264787,
+          "sha256": "4284c19b6a546c8536a2d5383e5dcdbbae83ab6c2c337c7a0fb25284b0bea419"
+        },
+        "normal_gl": {
+          "path": "wet_gravel/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/ganges_river_pebbles/ganges_river_pebbles_nor_gl_2k.png",
+          "size_bytes": 26934132,
+          "sha256": "00e14f0fc3d02927a6c3dd8f670f321bdca57474953799e0608ec4f928f33b7b"
+        },
+        "roughness": {
+          "path": "wet_gravel/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_rough_2k.jpg",
+          "size_bytes": 1857478,
+          "sha256": "b8ba7e5c7ed6f9c52d537a945d044b0d9e547459087c62829cef56d7fac11fce"
+        },
+        "ao": {
+          "path": "wet_gravel/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/ganges_river_pebbles/ganges_river_pebbles_ao_2k.jpg",
+          "size_bytes": 2705612,
+          "sha256": "83d3385fb4aa00d85c9b3a91e45d9ce52cce659b2c2d3036c78e17b232a6913a"
+        },
+        "displacement": {
+          "path": "wet_gravel/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/ganges_river_pebbles/ganges_river_pebbles_disp_2k.png",
+          "size_bytes": 6458113,
+          "sha256": "fdbb9d22cf6eaa573598c28b08a90d25a43cf23d363192a29a5fa91fd7a3fe1e"
+        }
+      }
+    },
+    "weathered_wood": {
+      "material_id": "weathered_wood",
+      "usage": "landmarks_boardwalk_and_boat",
+      "source": "polyhaven",
+      "asset_id": "brown_planks_03",
+      "asset_name": "Brown Planks 03",
+      "asset_url": "https://polyhaven.com/a/brown_planks_03",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "resolution": "2k",
+      "tiling_m": 1.8,
+      "maps": {
+        "albedo": {
+          "path": "weathered_wood/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_diff_2k.jpg",
+          "size_bytes": 2411538,
+          "sha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058"
+        },
+        "normal_gl": {
+          "path": "weathered_wood/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_planks_03/brown_planks_03_nor_gl_2k.png",
+          "size_bytes": 6710258,
+          "sha256": "7eaa5d09a58fb2d4b1bb2320a173977758d728f2d1c3dc5122993a910ba95a8c"
+        },
+        "roughness": {
+          "path": "weathered_wood/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_rough_2k.jpg",
+          "size_bytes": 1015477,
+          "sha256": "cfb6bf6494d6487c56b2699a45d71966439bc2cc41b386b12a62451048f0172c"
+        },
+        "ao": {
+          "path": "weathered_wood/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_ao_2k.jpg",
+          "size_bytes": 1607427,
+          "sha256": "277c6062a79d3feea329865efa1d755f5fa74143626345642d26565dea2869a9"
+        },
+        "displacement": {
+          "path": "weathered_wood/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/brown_planks_03/brown_planks_03_disp_2k.png",
+          "size_bytes": 7355914,
+          "sha256": "546f2271e4865d718d223f8ffbe8bf891e22eb04e01315c970e9eaa8925927ec"
+        }
+      }
+    },
+    "lighthouse_plaster": {
+      "material_id": "lighthouse_plaster",
+      "usage": "landmark_lighthouse_tower",
+      "source": "polyhaven",
+      "asset_id": "painted_plaster_wall",
+      "asset_name": "Painted Plaster Wall",
+      "asset_url": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "resolution": "2k",
+      "tiling_m": 3.0,
+      "maps": {
+        "albedo": {
+          "path": "lighthouse_plaster/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+          "size_bytes": 3132937,
+          "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be"
+        },
+        "normal_gl": {
+          "path": "lighthouse_plaster/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.png",
+          "size_bytes": 22789885,
+          "sha256": "322041257ab0dad1a1a1c18d98bc28689136103f6a64d4849f7aa3ae5b8b090f"
+        },
+        "roughness": {
+          "path": "lighthouse_plaster/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_rough_2k.jpg",
+          "size_bytes": 1595466,
+          "sha256": "35aad595469533cc3b7cc209cc6c7e065d660211f02c867f4492d3b371b1fee1"
+        },
+        "ao": {
+          "path": "lighthouse_plaster/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_ao_2k.jpg",
+          "size_bytes": 2176195,
+          "sha256": "3d89b5ea1f9d93d611ab0015d887b620ec9c6623e19effadba84ee9345c4c6fc"
+        },
+        "displacement": {
+          "path": "lighthouse_plaster/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/painted_plaster_wall/painted_plaster_wall_disp_2k.png",
+          "size_bytes": 6821414,
+          "sha256": "d06ef5198c90a6d2bd0cbecb2b15bdbcb572d43c06c5ca2f7ca792dff120ffbb"
+        }
+      }
+    },
+    "cairn_stone": {
+      "material_id": "cairn_stone",
+      "usage": "landmark_cairn_and_lighthouse_base",
+      "source": "polyhaven",
+      "asset_id": "mossy_rock",
+      "asset_name": "Mossy Rock",
+      "asset_url": "https://polyhaven.com/a/mossy_rock",
+      "license": "CC0-1.0",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "resolution": "2k",
+      "tiling_m": 2.0,
+      "maps": {
+        "albedo": {
+          "path": "cairn_stone/albedo.jpg",
+          "polyhaven_resolved": "Diffuse:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_diff_2k.jpg",
+          "size_bytes": 4535360,
+          "sha256": "98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499"
+        },
+        "normal_gl": {
+          "path": "cairn_stone/normal_gl.png",
+          "polyhaven_resolved": "nor_gl:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/mossy_rock/mossy_rock_nor_gl_2k.png",
+          "size_bytes": 8716359,
+          "sha256": "b72a20fb7101bd962150c1061cd1d798c2b2d77815092543593eb23d3f0f1735"
+        },
+        "roughness": {
+          "path": "cairn_stone/roughness.jpg",
+          "polyhaven_resolved": "Rough:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_rough_2k.jpg",
+          "size_bytes": 3205806,
+          "sha256": "341c4f85e9b350738d30e82e616177316cc5fcbc3e8b5ee9777db47dfc5e6b7a"
+        },
+        "ao": {
+          "path": "cairn_stone/ao.jpg",
+          "polyhaven_resolved": "AO:jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mossy_rock/mossy_rock_ao_2k.jpg",
+          "size_bytes": 2253517,
+          "sha256": "7ced8b235f6e1c8dc537aa55fdb1990189fe0a30ea70edfa954f61043347053e"
+        },
+        "displacement": {
+          "path": "cairn_stone/displacement.png",
+          "polyhaven_resolved": "Displacement:png",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/mossy_rock/mossy_rock_disp_2k.png",
+          "size_bytes": 6906485,
+          "sha256": "3ee19ec26fa8ecf27b1fc961902e0656321d37f3d66a5c4fd809303db858ff7c"
+        }
+      }
+    }
+  }
+}

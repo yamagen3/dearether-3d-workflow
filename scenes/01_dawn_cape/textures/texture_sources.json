@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "default_resolution": "2k",
+  "license_policy": "CC0-1.0",
+  "materials": [
+    {
+      "material_id": "wet_rock",
+      "usage": "terrain_surface_1_and_cliffs",
+      "source": "polyhaven",
+      "asset_id": "rock_face_03",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 4.5,
+      "notes": "濡れた玄武岩・崖・切通し用。シェーダー側で湿り気と水膜を重ねる"
+    },
+    {
+      "material_id": "damp_grass_soil",
+      "usage": "terrain_surface_2_ridge",
+      "source": "polyhaven",
+      "asset_id": "sparse_grass",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 3.5,
+      "notes": "朝露を含んだ孤島の草土・根株"
+    },
+    {
+      "material_id": "wet_gravel",
+      "usage": "terrain_surface_3_trail",
+      "source": "polyhaven",
+      "asset_id": "ganges_river_pebbles",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 2.2,
+      "notes": "入江寄りの道に敷かれた濡れた小石・砂利"
+    },
+    {
+      "material_id": "weathered_wood",
+      "usage": "landmarks_boardwalk_and_boat",
+      "source": "polyhaven",
+      "asset_id": "brown_planks_03",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 1.8,
+      "notes": "潮風に晒された無塗装の古木板（木道踏板・朽ちた小舟用）"
+    },
+    {
+      "material_id": "lighthouse_plaster",
+      "usage": "landmark_lighthouse_tower",
+      "source": "polyhaven",
+      "asset_id": "painted_plaster_wall",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 3.0,
+      "notes": "風化した白い漆喰外壁（白い灯台用）"
+    },
+    {
+      "material_id": "cairn_stone",
+      "usage": "landmark_cairn_and_lighthouse_base",
+      "source": "polyhaven",
+      "asset_id": "mossy_rock",
+      "resolution": "2k",
+      "maps": {
+        "albedo": { "polyhaven_key": "Diffuse", "format": "jpg" },
+        "normal_gl": { "polyhaven_key": "nor_gl", "format": "png" },
+        "roughness": { "polyhaven_key": "Rough", "format": "jpg" },
+        "ao": { "polyhaven_key": "AO", "format": "jpg" },
+        "displacement": { "polyhaven_key": "Displacement", "format": "png" }
+      },
+      "tiling_m": 2.0,
+      "notes": "苔と地衣類が付いた風化岩（石積みケルン・灯台基礎用）"
+    }
+  ]
+}

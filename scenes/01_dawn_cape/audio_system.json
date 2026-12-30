@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "duration_sec": 105,
+  "notes": "sample_set は sfx-collector のテーマ/スロット名に対応する。素材未収録のためファイル名は固定していない",
+  "master": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": 2,
+    "target_lufs": -16,
+    "lufs_range": [-18, -16],
+    "true_peak_max_dbtp": -1.5,
+    "fade_in": {"t_start": 0, "t_end": 2.5},
+    "fade_out": {"t_start": 100, "t_end": 105}
+  },
+  "bgm": {
+    "enabled": false,
+    "tracks": [{"id": "main_theme", "file": null, "t_start": 55, "t_end": 105, "gain_db": -24, "fade_in_sec": 12, "fade_out_sec": 5}],
+    "duck_under_footsteps_db": -2,
+    "notes": "任意枠。enabled=false の間は読み込まず、無音としても扱わない"
+  },
+  "ambience": {
+    "theme": "dawn_cape_ambience",
+    "zone_mix": {
+      "weight": "w = 1 - smoothstep(0, crossfade_m, ゾーン外側への距離)（内側は1）。全ゾーンの w を合計1に正規化",
+      "gain": "レイヤー振幅 = sqrt(Σ w * dBtoAmp(zone_gain)^2) * base_gain * time_gain * 距離減衰",
+      "smoothing_sec": 0.8
+    },
+    "layers": [
+      {
+        "id": "01_dawn_coastal_wind",
+        "sample_set": "dawn_cape_ambience/01_dawn_coastal_wind",
+        "base_gain_db": -20,
+        "zone_gains_db": {"rock_cut": -9, "grass_ridge": -1, "cape_edge": 0},
+        "time_gain_db": [[0, 0], [62, 0], [74, 2], [95, 0], [105, -1]],
+        "loop_crossfade_sec": 4,
+        "spatial": "stereo_bed",
+        "lowpass_hz_by_zone": {"rock_cut": 1800, "grass_ridge": 9000, "cape_edge": 14000},
+        "notes": "全編の土台。切通しではこもらせ、岬で広げる"
+      },
+      {
+        "id": "02_ridge_grass_breeze",
+        "sample_set": "dawn_cape_ambience/02_ridge_grass_breeze",
+        "base_gain_db": -23,
+        "zone_gains_db": {"rock_cut": -24, "grass_ridge": 0, "cape_edge": -10},
+        "time_gain_db": [[0, 0]],
+        "loop_crossfade_sec": 3,
+        "spatial": "stereo_bed"
+      },
+      {
+        "id": "03_distant_calm_waves",
+        "sample_set": "dawn_cape_ambience/03_distant_calm_waves",
+        "base_gain_db": -21,
+        "zone_gains_db": {"rock_cut": -26, "grass_ridge": -13, "cape_edge": 0},
+        "time_gain_db": [[0, 0], [58, 0], [74, 1.5], [105, 0]],
+        "loop_crossfade_sec": 5,
+        "spatial": "stereo_bed",
+        "lowpass_hz_by_zone": {"rock_cut": 700, "grass_ridge": 2200, "cape_edge": 12000},
+        "notes": "視界が開ける前から気配だけ聞こえる"
+      },
+      {
+        "id": "04_cove_water_lapping",
+        "sample_set": "dawn_cape_ambience/04_cove_water_lapping",
+        "base_gain_db": -22,
+        "zone_gains_db": {"grass_ridge": -20, "cape_edge": 0},
+        "time_gain_db": [[0, -6], [60, -6], [80, 0]],
+        "loop_crossfade_sec": 3,
+        "spatial": "area_source",
+        "source_polygon_xz": [[20, -34], [19, -20], [24, -13], [44, -9], [80, -8], [104, -38], [78, -82], [42, -82], [20, -75]],
+        "distance": {"reference_m": 16, "max_m": 80, "rolloff": "inverse"},
+        "notes": "入江の水面で最も近い点から鳴らす"
+      }
+    ]
+  },
+  "emitters": [
+    {
+      "id": "boat_creak",
+      "landmark_id": "rotten_boat",
+      "sample_set": "dawn_cape_ambience/05_wood_boat_creak",
+      "gain_db": -22,
+      "position": [-29, 16.2, 0],
+      "distance": {"reference_m": 4, "max_m": 28, "rolloff": "inverse"},
+      "interval_sec": [7, 13],
+      "pitch_semitones": [-2, 0.5],
+      "active": {"t_start": 26, "t_end": 55},
+      "seed": 501
+    },
+    {
+      "id": "boardwalk_creak",
+      "landmark_id": "boardwalk",
+      "sample_set": "dawn_cape_ambience/05_wood_boat_creak",
+      "gain_db": -27,
+      "position": [8.31, 14.19, -26.4],
+      "distance": {"reference_m": 3, "max_m": 20, "rolloff": "inverse"},
+      "interval_sec": [8, 15],
+      "pitch_semitones": [-3, -1],
+      "active": {"t_start": 72, "t_end": 102},
+      "seed": 502,
+      "notes": "停止後は風で鳴る軋みとして残す"
+    }
+  ],
+  "footsteps": {
+    "footwear_profile": "leather_boots",
+    "theme": "dawn_cape_footsteps_boots",
+    "event_source": "camera_path.json#/footsteps/events",
+    "seed": 7301,
+    "bus_gain_db": -14,
+    "intensity_to_gain_db": [[0, -18], [0.3, -9], [0.7, -1.5], [1, 0]],
+    "round_robin": {"mode": "shuffle_no_repeat", "no_repeat_window": 2},
+    "surfaces": [
+      {
+        "surface_id": 1,
+        "surface": "wet_rock",
+        "sample_set": "dawn_cape_footsteps_boots/01_wet_rock_boots",
+        "sample_count": 6,
+        "gain_db": 0,
+        "pitch_semitones": [-1, 0.8],
+        "gain_jitter_db": [-1.5, 1.0],
+        "timing_jitter_ms": [-6, 6],
+        "highpass_hz": 70,
+        "lowpass_hz": 15000,
+        "reverb_send_db": -12,
+        "notes": "硬く、わずかに湿った着地"
+      },
+      {
+        "surface_id": 2,
+        "surface": "damp_grass_soil",
+        "sample_set": "dawn_cape_footsteps_boots/02_damp_grass_boots",
+        "sample_count": 6,
+        "gain_db": 1.5,
+        "pitch_semitones": [-1.2, 0.6],
+        "gain_jitter_db": [-1.5, 1.0],
+        "timing_jitter_ms": [-6, 6],
+        "highpass_hz": 55,
+        "lowpass_hz": 9000,
+        "reverb_send_db": -26,
+        "notes": "柔らかく鈍い。残響はほぼ付けない"
+      },
+      {
+        "surface_id": 3,
+        "surface": "wet_gravel",
+        "sample_set": "dawn_cape_footsteps_boots/03_wet_gravel_boots",
+        "sample_count": 6,
+        "gain_db": -1.5,
+        "pitch_semitones": [-0.8, 0.8],
+        "gain_jitter_db": [-1.5, 1.0],
+        "timing_jitter_ms": [-6, 6],
+        "highpass_hz": 80,
+        "lowpass_hz": 16000,
+        "reverb_send_db": -24,
+        "notes": "粒立ちを残し、耳に刺さる高域は抑える"
+      },
+      {
+        "surface_id": 4,
+        "surface": "weathered_wood",
+        "sample_set": "dawn_cape_footsteps_boots/04_weathered_wood_boots",
+        "sample_count": 6,
+        "gain_db": 0,
+        "pitch_semitones": [-1.5, 0.4],
+        "gain_jitter_db": [-1.5, 1.0],
+        "timing_jitter_ms": [-6, 6],
+        "highpass_hz": 45,
+        "lowpass_hz": 12000,
+        "reverb_send_db": -20,
+        "accent": {"sample_set": "dawn_cape_ambience/05_wood_boat_creak", "probability": 0.16, "gain_db": -14},
+        "notes": "低い板鳴り。時々だけ軋みを重ねる"
+      }
+    ]
+  },
+  "reverb_presets": [
+    {"id": "rock_corridor", "decay_sec": 0.9, "pre_delay_ms": 9, "wet_db": -9, "high_damping_hz": 4200, "early_reflections_db": -7},
+    {"id": "open_ridge", "decay_sec": 0.4, "pre_delay_ms": 4, "wet_db": -24, "high_damping_hz": 3000, "early_reflections_db": -26},
+    {"id": "cliff_edge", "decay_sec": 1.6, "pre_delay_ms": 38, "wet_db": -21, "high_damping_hz": 3400, "early_reflections_db": -28}
+  ],
+  "zone_reverb": [
+    {"zone_id": "rock_cut", "reverb_preset": "rock_corridor"},
+    {"zone_id": "grass_ridge", "reverb_preset": "open_ridge"},
+    {"zone_id": "cape_edge", "reverb_preset": "cliff_edge"}
+  ]
+}

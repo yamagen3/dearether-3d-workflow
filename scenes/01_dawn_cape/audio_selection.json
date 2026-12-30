@@ -1,0 +1,711 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "notes": {
+    "time_base": "span_sec / source_span_sec / clean_spans_sec は原音の先頭からの秒数 [開始, 終了)",
+    "decision": "USE_FULL=全長を使用 / USE_SEGMENTS=approved の区間だけ使用 / HOLD=保留（使わない） / REJECT=不採用",
+    "audit_status": "approved=試聴承認済み / pending_listen=未試聴（既定ではプールに入れない。--allow-pending-listen のときだけ USE_FULL を暫定で入れる） / partially_approved=一部の区間だけ承認 / rejected / hold",
+    "approval": "承認は original_sha256 の原音だけに有効。使用範囲全体を listened（verdict=approve の span_sec と、partial の clean_spans_sec）の和集合で覆う。両端の端数は 0.1 秒まで許す",
+    "evidence": "masked の evidence: scan=スキャンの候補で未試聴 / direct_listening=試聴で確認 / scan+direct_listening=両方"
+  },
+  "sources": [
+    {
+      "source_id": "788811",
+      "title": "Soft dry leaves in the wind during a hike in southern utah",
+      "original_file": "dawn_cape_ambience/01_dawn_coastal_wind/001_soft_dry_leaves_in_the_wind_during_a_hik_48k32b_cc0.wav",
+      "original_sha256": "2efe599548d58857033accdb968baad136a42d73fe5d82c82a1573b97cffa257",
+      "purpose": "dawn_coastal_wind",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "落ち葉の音で、しかも 100Hz 以下の風吹かれが主体。海岸の風には純粋な海風・海岸ループを優先",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "829624",
+      "title": "Ambiance_Ocean_Ponta_do_Arnel_Loop_Stereo_01",
+      "original_file": "dawn_cape_ambience/01_dawn_coastal_wind/002_ambiance_ocean_ponta_do_arnel_loop_stere_96k24b_cc0.wav",
+      "original_sha256": "4d262b2ae695bda726c5824a114c35de42f8b83fdcc05408971791759d750842",
+      "purpose": "dawn_coastal_wind",
+      "decision": "USE_FULL",
+      "audit_status": "approved",
+      "reason": null,
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 60.0],
+          "listened_at": "2026-12-30T23:26:00+09:00",
+          "verdict": "approve",
+          "note": "全長試聴、人声・異音なしの純粋な海風・波ループ"
+        }
+      ],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "487004",
+      "title": "Ambience Beach Sea Outdoor Wind Platja Montgat 2",
+      "original_file": "dawn_cape_ambience/01_dawn_coastal_wind/003_ambience_beach_sea_outdoor_wind_platja_m_48k24b_cc0.wav",
+      "original_sha256": "a525b3649655c247537c62145418cb6deadc57ec05cf63e794a892bcbd38c42b",
+      "purpose": "dawn_coastal_wind",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "子供の声と大人の会話が混入（0:12-0:45付近を直接試聴で確認）。1:00 以降は未試聴で、後半にもスキャンの声候補がある",
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 60.0],
+          "listened_at": "2026-12-30T23:25:00+09:00",
+          "verdict": "reject",
+          "note": "0:12-0:45付近に子供の声と大人の会話が混入"
+        }
+      ],
+      "masked": [
+        {
+          "span_sec": [12.9, 44.0],
+          "category": "human_voice",
+          "evidence": "scan+direct_listening",
+          "note": "子供の声と大人の会話"
+        },
+        {
+          "span_sec": [73.86, 75.01],
+          "category": "human_voice",
+          "evidence": "scan",
+          "note": "スキャンの声候補。未試聴"
+        },
+        {
+          "span_sec": [78.59, 79.1],
+          "category": "human_voice",
+          "evidence": "scan",
+          "note": "スキャンの声候補。未試聴"
+        },
+        {
+          "span_sec": [102.59, 102.78],
+          "category": "human_voice",
+          "evidence": "scan",
+          "note": "スキャンの声候補。未試聴"
+        }
+      ],
+      "segments": []
+    },
+    {
+      "source_id": "829628",
+      "title": "Ambiance_Ocean_Ribeira_Grande_Loop_Stereo_01",
+      "original_file": "dawn_cape_ambience/01_dawn_coastal_wind/004_ambiance_ocean_ribeira_grande_loop_stere_96k24b_cc0.wav",
+      "original_sha256": "24b5d4eb3b96ccc052aefe80cecd17e3e9676563b2bace22d677a06c8af067ff",
+      "purpose": "dawn_coastal_wind",
+      "decision": "USE_FULL",
+      "audit_status": "approved",
+      "reason": null,
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 60.0],
+          "listened_at": "2026-12-30T23:26:00+09:00",
+          "verdict": "approve",
+          "note": "全長試聴、人声・異音なしの純粋な海岸ループ"
+        }
+      ],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "520770",
+      "title": "Calm Waves ambience",
+      "original_file": "dawn_cape_ambience/03_distant_calm_waves/001_calm_waves_ambience_96k24b_cc0.wav",
+      "original_sha256": "2b7527cd641ce7f5dc13be74b75ecb65cbe96b567bcfd7829e0de6d6af2946e0",
+      "purpose": "distant_calm_waves",
+      "decision": "USE_FULL",
+      "audit_status": "approved",
+      "reason": null,
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 40.7],
+          "listened_at": "2026-12-30T23:26:00+09:00",
+          "verdict": "approve",
+          "note": "全長試聴、スキャナの低域バースト候補9件は穏やかな波の低域うねりで問題なし"
+        }
+      ],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "829625",
+      "title": "Ambiance_Ocean_Ponta_do_Arnel_Loop_Stereo_02",
+      "original_file": "dawn_cape_ambience/03_distant_calm_waves/002_ambiance_ocean_ponta_do_arnel_loop_stere_96k24b_cc0.wav",
+      "original_sha256": "b3710bdef5360d5f944a86c0af657d649a919cd562448dd8bd314ab84208ec5f",
+      "purpose": "distant_calm_waves",
+      "decision": "USE_FULL",
+      "audit_status": "approved",
+      "reason": null,
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 60.0],
+          "listened_at": "2026-12-30T23:26:00+09:00",
+          "verdict": "approve",
+          "note": "全長試聴、スキャナの候補2件は自然な波のうねりで問題なし"
+        }
+      ],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "817177",
+      "title": "Water Lapping Surf",
+      "original_file": "dawn_cape_ambience/04_cove_water_lapping/001_water_lapping_surf_48k24b_cc0.wav",
+      "original_sha256": "7e40a9fab7889697f8dc83d4f03a946c8c827c0b33889fc97ae09fff0ee14662",
+      "purpose": "cove_water_lapping",
+      "decision": "USE_SEGMENTS",
+      "audit_status": "approved",
+      "reason": "直接試聴した区間だけを使う。0:00-1:10 と 1:45 以降は未試聴",
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [70.0, 105.0],
+          "listened_at": "2026-12-30T23:25:00+09:00",
+          "verdict": "approve",
+          "note": "この区間だけを直接試聴し、承認"
+        }
+      ],
+      "masked": [],
+      "segments": [
+        {
+          "id": "s01",
+          "source_span_sec": [70.0, 105.0],
+          "status": "approved",
+          "note": "区間全体を直接試聴済み"
+        }
+      ]
+    },
+    {
+      "source_id": "452106",
+      "title": "wood creaks deep door or ship hull quicker2.flac",
+      "original_file": "dawn_cape_ambience/05_wood_boat_creak/001_wood_creaks_deep_door_or_ship_hull_quick_48k24b_cc0.flac",
+      "original_sha256": "8ae859ffe2e8d3ff211ad87ef6f7561c131444f729ce0d5a130ad8833f533316",
+      "purpose": "wood_boat_creak",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "426310",
+      "title": "DOCK CREAK.wav",
+      "original_file": "dawn_cape_ambience/05_wood_boat_creak/002_dock_creak_wav_48k24b_cc0.wav",
+      "original_sha256": "dad9c6b21f34bfdb9923e97a6873c93e228325228db3ff81c0697f45c501c9d6",
+      "purpose": "wood_boat_creak",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "683416",
+      "title": "House_Creak_2.wav",
+      "original_file": "dawn_cape_ambience/05_wood_boat_creak/003_house_creak_2_wav_48k24b_cc0.wav",
+      "original_sha256": "ec6e19fb70cbbafc7270a4d67f5af7a714b5b848f45786cb4f47f54b1d23f350",
+      "purpose": "wood_boat_creak",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "146436",
+      "title": "Dry grass rustling in the wind, in the desert of Chile.",
+      "original_file": "dawn_cape_ambience/02_ridge_grass_breeze/001_dry_grass_rustling_in_the_wind_in_the_de_48k24b_cc0.wav",
+      "original_sha256": "0613a9be9d50b9e8675c39bccb0692d19992734231486a9ed604c128a824846f",
+      "purpose": "ridge_grass_breeze",
+      "decision": "USE_SEGMENTS",
+      "audit_status": "approved",
+      "reason": "直接試聴した区間だけを使う。1:00 以降は未試聴",
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 60.0],
+          "listened_at": "2026-12-30T23:26:00+09:00",
+          "verdict": "approve",
+          "note": "この区間だけを直接試聴し、承認"
+        }
+      ],
+      "masked": [],
+      "segments": [
+        {
+          "id": "s01",
+          "source_span_sec": [0.0, 60.0],
+          "status": "approved",
+          "note": "区間全体を直接試聴済み"
+        }
+      ]
+    },
+    {
+      "source_id": "454362",
+      "title": "wind medium blustery whips through grass stalks.flac",
+      "original_file": "dawn_cape_ambience/02_ridge_grass_breeze/002_wind_medium_blustery_whips_through_grass_48k24b_cc0.flac",
+      "original_sha256": "ddb7cb890071a0d7fda3f9f870c3721a24118b97eadbdfc7751e960c62d445cf",
+      "purpose": "ridge_grass_breeze",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "376829",
+      "title": "Wind is blowing in the venezuelan savanna",
+      "original_file": "dawn_cape_ambience/02_ridge_grass_breeze/003_wind_is_blowing_in_the_venezuelan_savann_48k24b_cc0.wav",
+      "original_sha256": "6dc3a9bbff0e6b6343bfcd398f68996916ac31622b6669de2f059f38ee86fe69",
+      "purpose": "ridge_grass_breeze",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "243665",
+      "title": "Calm Sea",
+      "original_file": "dawn_cape_ambience/03_distant_calm_waves/003_calm_sea_96k24b_cc0.wav",
+      "original_sha256": "3a60d6e28f3a516e103527a00178a726d0aabe6f633e8cb14f71af3f2997c3fb",
+      "purpose": "distant_calm_waves",
+      "decision": "USE_SEGMENTS",
+      "audit_status": "partially_approved",
+      "reason": "0:37 の男性の低い声と 0:56-0:58 の鳴き声を避け、承認済み区間だけを使う",
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 30.0],
+          "listened_at": "2026-12-30T23:25:00+09:00",
+          "verdict": "approve",
+          "note": "0:00-0:30は問題なし"
+        },
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [30.0, 45.0],
+          "clean_spans_sec": [
+            [30.0, 35.0]
+          ],
+          "listened_at": "2026-12-30T23:44:00+09:00",
+          "verdict": "partial",
+          "note": "0:30-0:35はクリーン、0:37に男性の低い声を確認"
+        },
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [39.4, 61.872],
+          "listened_at": "2026-12-30T23:47:00+09:00",
+          "verdict": "reject",
+          "note": "0:56-0:58にカモメ/声のような鳴き声混入"
+        }
+      ],
+      "masked": [
+        {
+          "span_sec": [37.02, 37.4],
+          "category": "human_voice",
+          "evidence": "scan+direct_listening",
+          "note": "0:37に男性の低い声"
+        },
+        {
+          "span_sec": [56.0, 58.0],
+          "category": "bird_or_voice",
+          "evidence": "direct_listening",
+          "note": "0:56-0:58にカモメ/声のような鳴き声"
+        }
+      ],
+      "segments": [
+        {
+          "id": "s01",
+          "source_span_sec": [0.0, 35.0],
+          "status": "approved",
+          "note": "0:00-0:30 と 0:30-0:35 の試聴記録で全体を覆う"
+        },
+        {
+          "id": "s02",
+          "source_span_sec": [39.4, 61.87],
+          "status": "rejected",
+          "note": "0:56-0:58 の鳴き声混入を直接試聴で確認したため不採用"
+        }
+      ]
+    },
+    {
+      "source_id": "886409",
+      "title": "Distant Beach Waves Loop",
+      "original_file": "dawn_cape_ambience/03_distant_calm_waves/004_distant_beach_waves_loop_48k24b_cc0.wav",
+      "original_sha256": "8d5b3eeebde02465e1c89dbbb6193d4c0a8676cf221f526d34a897478412cd4e",
+      "purpose": "distant_calm_waves",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "817178",
+      "title": "Water Laps Under Cliﬀ",
+      "original_file": "dawn_cape_ambience/04_cove_water_lapping/002_water_laps_under_cli_48k24b_cc0.wav",
+      "original_sha256": "1518ec093625b3d7db0b514a74adffd89e840179e1beb3baf01b2823c71f0695",
+      "purpose": "cove_water_lapping",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "817165",
+      "title": "Water Laps Under Rocks",
+      "original_file": "dawn_cape_ambience/04_cove_water_lapping/003_water_laps_under_rocks_48k24b_cc0.wav",
+      "original_sha256": "40b9a591c3c325de363cb594a7867f6163049cb9f0e9b5c8350ef0692b848c36",
+      "purpose": "cove_water_lapping",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "558472",
+      "title": "Footsteps_Mountain_Boots_Rock_Walk_Sequence_Mono.wav",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/001_footsteps_mountain_boots_rock_walk_seque_48k24b_cc0.wav",
+      "original_sha256": "70c95d7c8e04d7425ba4026f813b81f6eafa40a58ab106d77c76f34e6b0062fc",
+      "purpose": "wet_rock_boots",
+      "decision": "USE_FULL",
+      "audit_status": "approved",
+      "reason": null,
+      "listened": [
+        {
+          "by": "neon",
+          "method": "direct_listening",
+          "span_sec": [0.0, 19.0],
+          "listened_at": "2026-12-30T23:44:00+09:00",
+          "verdict": "approve",
+          "note": "全長試聴、スキャナの残響候補は室内残響ではなく屋外の小石・岩の転がり余韻で適合"
+        }
+      ],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "521590",
+      "title": "Hiking Boot Footsteps on Stone",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/002_hiking_boot_footsteps_on_stone_48k24b_cc0.wav",
+      "original_sha256": "bd2adefeab4e0c8db6465cbb6028a736dd366a211db741a11aeacdb6a7405915",
+      "purpose": "wet_rock_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "558477",
+      "title": "Footsteps_Mountain_Boots_Rock_Jump_Sequence_Mono.wav",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/003_footsteps_mountain_boots_rock_jump_seque_48k24b_cc0.wav",
+      "original_sha256": "ee6a51e8d2be1849a5d4af21f4ec1b0b5ee5156b6b14a95518afde4187e64030",
+      "purpose": "wet_rock_boots",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "歩行ではない（岩場でのジャンプ音）",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "543806",
+      "title": "Footsteps_Mountain_Boots_Gritty_Ground_Stones_Pebbles_Mono.wav",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/004_footsteps_mountain_boots_gritty_ground_s_48k24b_cc0.wav",
+      "original_sha256": "0918594bb1ae353a232bb2342e3bf6530934c566c51f49c17a2b435d25afa5e9",
+      "purpose": "wet_rock_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "530384",
+      "title": "Footsteps_Boots_Gritty_Ground_Stones_Leaves_Mono.wav",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/005_footsteps_boots_gritty_ground_stones_lea_48k24b_cc0.wav",
+      "original_sha256": "6134c055e1ad0dd5c003e9ca018c8c6e72d5b533876dd7902eb2490a606f5b07",
+      "purpose": "wet_rock_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "616615",
+      "title": "120807 Footsteps up stone stairs, slow, boots, echo, Aarhus.wav",
+      "original_file": "dawn_cape_footsteps_boots/01_wet_rock_boots/006_120807_footsteps_up_stone_stairs_slow_bo_48k24b_cc0.wav",
+      "original_sha256": "fd9f7fc8b0d7e588e918a76fe68b518624c9643b10aaab0925e4e6f0583c570c",
+      "purpose": "wet_rock_boots",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "石階段を上る足音で、録音に建物の残響が焼き付いている（残響はゾーン別リバーブで付ける）",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "571933",
+      "title": "Footsteps_Grass+Dirt_1",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/001_footsteps_grass_dirt_1_48k24b_cc0.wav",
+      "original_sha256": "d686c33d46b15b6b5399d6a7f55701ab3d1846cec689373a8397cd3575ce6951",
+      "purpose": "damp_grass_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "546604",
+      "title": "Footsteps_Mountain_Boots_Frozen_Grass_Mono.wav",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/002_footsteps_mountain_boots_frozen_grass_mo_48k24b_cc0.wav",
+      "original_sha256": "04d97ca47ee2136a601d36b0e2b6589cd76f8f89496241c77760283bc346b26b",
+      "purpose": "damp_grass_boots",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "凍った草の硬い音で、朝露の湿った草に合わない",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "487865",
+      "title": "Footsteps_Grass_01.wav",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/003_footsteps_grass_01_wav_48k24b_cc0.wav",
+      "original_sha256": "149dbc0eb9878a672314b9daad718130ad12668755886b4f36e3d86dbbacdb5f",
+      "purpose": "damp_grass_boots",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "低域の風騒音が足音より大きく、着地と無関係な位置に山が出る",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "813621",
+      "title": "Footsteps - Dirt, Grass, Ground, Nature",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/004_footsteps_-_dirt_grass_ground_nature_48k24b_cc0.wav",
+      "original_sha256": "b22dd0e10370569e0e1648c941182bb45935c6d5b140d9ac60c00d65e98b7654",
+      "purpose": "damp_grass_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "389625",
+      "title": "Footsteps_Grass_1.wav",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/005_footsteps_grass_1_wav_48k24b_cc0.wav",
+      "original_sha256": "e54d5c16a29c48164af32a7a7274d9394ab0f2b334f524780065d618be674742",
+      "purpose": "damp_grass_boots",
+      "decision": "REJECT",
+      "audit_status": "rejected",
+      "reason": "暗騒音との差が約 13dB しかなく、1歩ごとに背景ノイズが鳴る",
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "521587",
+      "title": "Hiking Boot Footsteps on Grass",
+      "original_file": "dawn_cape_footsteps_boots/02_damp_grass_boots/006_hiking_boot_footsteps_on_grass_48k24b_cc0.wav",
+      "original_sha256": "04a6b96a01f2a43f0e72dad1cc75be4c92d46b095ea30e87c2ebcc201d538d92",
+      "purpose": "damp_grass_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "149245",
+      "title": "FOLEY_Footsteps_Wet_Gravel_001.wav",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/001_foley_footsteps_wet_gravel_001_wav_48k24b_cc0.wav",
+      "original_sha256": "15c9a4ffe2a3a02112c9443ae793a03af6231c3a91996c7c02e4922577cee797",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "521588",
+      "title": "Hiking Boot Footsteps on Gravel",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/002_hiking_boot_footsteps_on_gravel_48k24b_cc0.wav",
+      "original_sha256": "56d779a5befe9374d733f1836a43182533c6da951a0801b4aa6be89d8a623e28",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "452629",
+      "title": "footsteps boots heavy gravel ext.wav",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/003_footsteps_boots_heavy_gravel_ext_wav_48k24b_cc0.wav",
+      "original_sha256": "bd745ed0ec5f8b01224611c5e73a6b9cd7128cba897a45cbcf369a0f18ef6619",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "401345",
+      "title": "SFX_Steps_Gravel_Walk.wav",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/004_sfx_steps_gravel_walk_wav_48k24b_cc0.wav",
+      "original_sha256": "c0932c7ab618ecc62aef2285e3a63280506965c739d14a725d54fdf34e2415ae",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "571955",
+      "title": "Footsteps_Gravel+Dirt_1",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/005_footsteps_gravel_dirt_1_48k24b_cc0.wav",
+      "original_sha256": "b71c86494d41e55f2140a61135f7b6ab8c8cc46e9d85b09820d3005e2098ad1d",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "571959",
+      "title": "Footsteps_Gravel+Dirt_5",
+      "original_file": "dawn_cape_footsteps_boots/03_wet_gravel_boots/006_footsteps_gravel_dirt_5_48k24b_cc0.wav",
+      "original_sha256": "2daef717f1366c0fb7aeacdd1a2840bbe6f9bf10e158c198ab2a65dd1a73c7f8",
+      "purpose": "wet_gravel_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "474912",
+      "title": "Footsteps in wood walkway.wav",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/001_footsteps_in_wood_walkway_wav_48k24b_cc0.wav",
+      "original_sha256": "44917207dec032c633f837a101b317fd040cfb5d65ae920c41a7ae2c368a06e9",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "521589",
+      "title": "Hiking Boot Footsteps on Wooden Planks",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/002_hiking_boot_footsteps_on_wooden_planks_48k24b_cc0.wav",
+      "original_sha256": "d996ec7b8bd132365abf03c4fc83763ebfd28bbe0a4773e81861d600bcf25e63",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "405112",
+      "title": "WoodType_1_Footstep_LeatherBoot.wav",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/003_woodtype_1_footstep_leatherboot_wav_96k32b_cc0.wav",
+      "original_sha256": "e8ade488e9090019a849a5356e15415d8edabcdc3fbbbede297793d346c4f3ab",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "480670",
+      "title": "R22-31-Footsteps Wood Floor with Creaks.wav",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/004_r22-31-footsteps_wood_floor_with_creaks__48k24b_cc0.wav",
+      "original_sha256": "a2bca83b2d1951be34b46d4b7c232cdef2dbe31452f90353c65332e6879fd708",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "331446",
+      "title": "Walking On A Wooden Floor",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/005_walking_on_a_wooden_floor_48k24b_cc0.wav",
+      "original_sha256": "b37e8e4f955f63bca5f7a93362ffc863184c231ab23c3261d52830f4be435a5d",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    },
+    {
+      "source_id": "630010",
+      "title": "WOOD FOOTSTEPS.wav",
+      "original_file": "dawn_cape_footsteps_boots/04_weathered_wood_boots/006_wood_footsteps_wav_96k24b_cc0.wav",
+      "original_sha256": "90fc9617a42d9e8e6447d17e4419d63832ef0307a77b60a23fbd3c9ee035ae6b",
+      "purpose": "weathered_wood_boots",
+      "decision": "USE_FULL",
+      "audit_status": "pending_listen",
+      "reason": null,
+      "listened": [],
+      "masked": [],
+      "segments": []
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audio_system.schema.json",
+  "title": "Audio System",
+  "description": "環境音・空間ゾーン・足音・任意BGMの設計。マスター音声レンダラーと各エンジン再生の共通入力。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scene_id", "duration_sec", "master", "bgm", "ambience", "emitters", "footsteps", "reverb_presets", "zone_reverb"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+    "scene_id": {"$ref": "#/$defs/id"},
+    "duration_sec": {"type": "number", "exclusiveMinimum": 0},
+    "master": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_rate_hz", "bit_depth", "channels", "target_lufs", "lufs_range", "true_peak_max_dbtp", "fade_in", "fade_out"],
+      "properties": {
+        "sample_rate_hz": {"type": "integer", "enum": [48000, 96000]},
+        "bit_depth": {"type": "integer", "enum": [16, 24, 32]},
+        "channels": {"type": "integer", "enum": [2, 6]},
+        "target_lufs": {"type": "number"},
+        "lufs_range": {"$ref": "#/$defs/range"},
+        "true_peak_max_dbtp": {"type": "number"},
+        "fade_in": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["t_start", "t_end"],
+          "properties": {"t_start": {"type": "number", "minimum": 0}, "t_end": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "fade_out": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["t_start", "t_end"],
+          "properties": {"t_start": {"type": "number", "minimum": 0}, "t_end": {"type": "number", "exclusiveMinimum": 0}}
+        }
+      }
+    },
+    "bgm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "tracks"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "file", "t_start", "t_end", "gain_db", "fade_in_sec", "fade_out_sec"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "file": {"type": ["string", "null"]},
+              "t_start": {"type": "number", "minimum": 0},
+              "t_end": {"type": "number", "exclusiveMinimum": 0},
+              "gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+              "fade_in_sec": {"type": "number", "minimum": 0},
+              "fade_out_sec": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "duck_under_footsteps_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+        "notes": {"type": "string"}
+      }
+    },
+    "ambience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theme", "zone_mix", "layers"],
+      "properties": {
+        "theme": {"$ref": "#/$defs/id"},
+        "zone_mix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["weight", "gain", "smoothing_sec"],
+          "properties": {"weight": {"type": "string"}, "gain": {"type": "string"}, "smoothing_sec": {"type": "number", "minimum": 0}}
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "sample_set", "base_gain_db", "zone_gains_db", "time_gain_db", "loop_crossfade_sec", "spatial"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "sample_set": {"type": "string"},
+              "base_gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+              "zone_gains_db": {
+                "type": "object",
+                "additionalProperties": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+                "description": "ゾーンID別の相対ゲイン。未記載のゾーンは無音扱い"
+              },
+              "time_gain_db": {"$ref": "#/$defs/curve", "description": "[[時刻 s, dB], ...]"},
+              "loop_crossfade_sec": {"type": "number", "minimum": 0},
+              "spatial": {"type": "string", "enum": ["stereo_bed", "area_source"]},
+              "source_polygon_xz": {"$ref": "#/$defs/polygon"},
+              "distance": {"$ref": "#/$defs/distance"},
+              "lowpass_hz_by_zone": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+              "notes": {"type": "string"}
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "emitters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "landmark_id", "sample_set", "gain_db", "position", "distance", "interval_sec", "pitch_semitones"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "landmark_id": {"$ref": "#/$defs/id"},
+          "sample_set": {"type": "string"},
+          "gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+          "position": {"$ref": "#/$defs/vec3"},
+          "distance": {"$ref": "#/$defs/distance"},
+          "interval_sec": {"$ref": "#/$defs/range"},
+          "pitch_semitones": {"$ref": "#/$defs/range"},
+          "active": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t_start", "t_end"],
+            "properties": {"t_start": {"type": "number", "minimum": 0}, "t_end": {"type": "number", "exclusiveMinimum": 0}}
+          },
+          "seed": {"type": "integer"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "footsteps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["footwear_profile", "theme", "event_source", "seed", "bus_gain_db", "intensity_to_gain_db", "round_robin", "surfaces"],
+      "properties": {
+        "footwear_profile": {"$ref": "#/$defs/id"},
+        "theme": {"$ref": "#/$defs/id"},
+        "event_source": {"type": "string"},
+        "seed": {"type": "integer"},
+        "bus_gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+        "intensity_to_gain_db": {"$ref": "#/$defs/curve"},
+        "round_robin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "no_repeat_window"],
+          "properties": {"mode": {"type": "string", "enum": ["shuffle_no_repeat", "sequential"]}, "no_repeat_window": {"type": "integer", "minimum": 1}}
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "surface_id",
+              "surface",
+              "sample_set",
+              "sample_count",
+              "gain_db",
+              "pitch_semitones",
+              "gain_jitter_db",
+              "timing_jitter_ms",
+              "highpass_hz",
+              "lowpass_hz",
+              "reverb_send_db"
+            ],
+            "properties": {
+              "surface_id": {"$ref": "#/$defs/surface_id"},
+              "surface": {"$ref": "#/$defs/id"},
+              "sample_set": {"type": "string"},
+              "sample_count": {"type": "integer", "minimum": 2},
+              "gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+              "pitch_semitones": {"$ref": "#/$defs/range"},
+              "gain_jitter_db": {"$ref": "#/$defs/range"},
+              "timing_jitter_ms": {"$ref": "#/$defs/range"},
+              "highpass_hz": {"type": "number", "exclusiveMinimum": 0},
+              "lowpass_hz": {"type": "number", "exclusiveMinimum": 0},
+              "reverb_send_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+              "accent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sample_set", "probability", "gain_db"],
+                "properties": {
+                  "sample_set": {"type": "string"},
+                  "probability": {"type": "number", "minimum": 0, "maximum": 1},
+                  "gain_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"}
+                }
+              },
+              "notes": {"type": "string"}
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "reverb_presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "decay_sec", "pre_delay_ms", "wet_db", "high_damping_hz", "early_reflections_db"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "decay_sec": {"type": "number", "exclusiveMinimum": 0},
+          "pre_delay_ms": {"type": "number", "minimum": 0},
+          "wet_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"},
+          "high_damping_hz": {"type": "number", "exclusiveMinimum": 0},
+          "early_reflections_db": {"type": "number", "minimum": -96, "maximum": 24, "description": "dB"}
+        }
+      },
+      "minItems": 1
+    },
+    "zone_reverb": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["zone_id", "reverb_preset"],
+        "properties": {"zone_id": {"$ref": "#/$defs/id"}, "reverb_preset": {"$ref": "#/$defs/id"}}
+      },
+      "minItems": 1
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "正規座標系 [X東, Y上, Z南] (m)"},
+    "xz": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[X, Z] (m)"},
+    "polygon": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/xz"}, "description": "XZ平面の多角形（自動で閉じる）"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "[最小, 最大]"},
+    "curve": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+      "description": "[[入力, 値], ...] の区分線形カーブ。端の値を保持"
+    },
+    "surface_id": {"type": "integer", "minimum": 0, "maximum": 4, "description": "0 Water / 1 wet_rock / 2 damp_grass_soil / 3 wet_gravel / 4 weathered_wood"},
+    "distance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_m", "max_m", "rolloff"],
+      "properties": {
+        "reference_m": {"type": "number", "exclusiveMinimum": 0},
+        "max_m": {"type": "number", "exclusiveMinimum": 0},
+        "rolloff": {"type": "string", "enum": ["inverse", "linear"]}
+      },
+      "description": "距離減衰。inverse: gain = ref / max(ref, d)"
+    }
+  }
+}

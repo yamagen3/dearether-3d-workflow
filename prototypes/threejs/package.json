@@ -1,0 +1,28 @@
+{
+  "name": "dawn-cape-threejs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node ../../tools/generate_assets.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify:assets": "node scripts/verify_assets.mjs",
+    "verify:camera": "node scripts/verify_camera.mjs",
+    "verify:feet": "node scripts/verify_feet.mjs",
+    "verify:render": "node scripts/verify_render.mjs",
+    "verify:audio": "node scripts/verify_audio.mjs",
+    "verify": "npm run verify:assets && npm run verify:camera && npm run verify:feet && npm run verify:audio && npm run verify:render",
+    "stills": "node scripts/render_frames.mjs --stills",
+    "render": "node scripts/render_frames.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

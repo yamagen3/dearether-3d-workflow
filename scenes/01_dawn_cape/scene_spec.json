@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "01_dawn_cape",
+  "title": "払暁の岬と白い灯台",
+  "duration_sec": 105,
+  "fps": 30,
+  "total_frames": 3150,
+  "coordinate_system": {
+    "units": "m",
+    "handedness": "right",
+    "up_axis": "+Y",
+    "east_axis": "+X",
+    "north_axis": "-Z",
+    "origin": "地形中心 (0,0,0)、海面 Y=0.0",
+    "sea_level_y_m": 0,
+    "ue5_transform": {"X_ue_cm": "X * 100", "Y_ue_cm": "Z * 100", "Z_ue_cm": "Y * 100"}
+  },
+  "terrain": {"spec": "terrain/terrain_spec.json", "heightmap": "terrain/heightmap_16bit.png", "surface_map": "terrain/surface_map.png", "world_size_m": 240.0},
+  "camera_path": "camera_path.json",
+  "audio_system": "audio_system.json",
+  "time_of_day": {"phase": "dawn", "sun_elevation_deg": -4.5, "sun_azimuth_deg": 90, "notes": "夜明け直前で固定。太陽は画面に出さない"},
+  "sky": {
+    "zenith_color": "#1b2740",
+    "horizon_glow_color": "#a79bb8",
+    "horizon_opposite_color": "#2a3850",
+    "glow_azimuth_deg": 90,
+    "glow_width_deg": 110,
+    "glow_height_deg": 14,
+    "cloud_cover": 0.35,
+    "cloud_color": "#39455f",
+    "star_visibility": 0.12,
+    "notes": "東の水平線だけが淡い藍から薄藤へ白む。橙・赤の朝焼けは使わない"
+  },
+  "lighting": {
+    "ambient": {"sky_color": "#53658a", "ground_color": "#1d2530", "relative_intensity": 1.0},
+    "key": {
+      "type": "directional",
+      "color": "#a9a6c6",
+      "relative_intensity": 0.25,
+      "azimuth_deg": 90,
+      "elevation_deg": 8,
+      "cast_shadows": false,
+      "notes": "太陽は地平線下なので直射光ではなく、東空の薄明を近似する弱い補助光。elevation は光源方向で太陽高度とは別"
+    },
+    "notes": "relative_intensity は ambient=1 を基準にした比率。実際の単位は各エンジンで露出と合わせて決める"
+  },
+  "fog": {"color": "#5d6b85", "inscatter_color": "#8f8bab", "visibility_m": 80, "height_base_m": 0.0, "height_falloff_per_m": 0.035},
+  "water": {"deep_color": "#101c2c", "shallow_color": "#2c4354", "wave_height_m": 0.18, "wave_length_m": 7.0, "wave_direction_deg": 160, "wave_speed_mps": 1.4, "roughness": 0.22},
+  "wind": {"direction_deg": 120, "speed_mps": 3.2, "gust_amount": 0.2},
+  "post": {"tonemapper": "ACES", "exposure_ev": 0.0, "bloom_intensity": 0.25, "grain_intensity": 0.04, "dither": true, "motion_blur": false, "notes": "暗部を潰さず、霧と空のバンディング防止を優先する"},
+  "timeline": [
+    {
+      "act": 1,
+      "id": "rock_passage",
+      "title": "岩の切通し",
+      "t_start": 0,
+      "t_end": 25,
+      "surface_ids": [1],
+      "fog_visibility_m": [[0, 25], [20, 25], [25, 32]],
+      "audio_zone_id": "rock_cut",
+      "landmark_ids": [],
+      "direction": "濡れた岩壁に挟まれた細い登り道。霧が濃く、先は見えない。足音の近い反響だけがある"
+    },
+    {
+      "act": 2,
+      "id": "dew_ridge",
+      "title": "朝露の尾根",
+      "t_start": 25,
+      "t_end": 55,
+      "surface_ids": [2],
+      "fog_visibility_m": [[25, 32], [40, 45], [55, 60]],
+      "audio_zone_id": "grass_ridge",
+      "landmark_ids": ["cairn_a", "cairn_b", "rotten_boat"],
+      "direction": "草の尾根を登る。左手に石積みと朽ちた小舟。立ち止まらず軽く視線を寄せる。入江は右の岩の瘤に、灯台は霧に隠れ、遠い波だけが聞こえる"
+    },
+    {
+      "act": 3,
+      "id": "cape_reveal",
+      "title": "岬がひらく",
+      "t_start": 55,
+      "t_end": 85,
+      "surface_ids": [3, 4],
+      "fog_visibility_m": [[55, 60], [64, 110], [74, 240], [85, 260]],
+      "audio_zone_id": "cape_edge",
+      "landmark_ids": ["boardwalk", "lighthouse", "cove_light_01", "cove_light_02", "cove_light_03", "cove_light_04", "cove_light_05"],
+      "direction": "岩の瘤を回り込むと砂利道から木道へ。霧がほどけ、入江と海面、対岸の断崖に立つ白い灯台が一気に見える"
+    },
+    {
+      "act": 4,
+      "id": "stillness",
+      "title": "余韻",
+      "t_start": 85,
+      "t_end": 105,
+      "surface_ids": [4],
+      "fog_visibility_m": [[85, 260], [105, 220]],
+      "audio_zone_id": "cape_edge",
+      "landmark_ids": ["lighthouse", "cove_light_01", "cove_light_02", "cove_light_03", "cove_light_04", "cove_light_05"],
+      "direction": "木道の先端で減速し95秒で停止。灯台の光と東の薄明を眺め、100〜105秒で静かに暗転する"
+    }
+  ],
+  "transitions": {"fade_in": {"t_start": 0, "t_end": 2.5}, "fade_out": {"t_start": 100, "t_end": 105}, "color": "#05070b"},
+  "landmarks": [
+    {
+      "id": "lighthouse",
+      "type": "lighthouse",
+      "map_label": "LIGHTHOUSE",
+      "position": [51, 13.0, -93],
+      "yaw_deg": 212,
+      "grounding": "terrain",
+      "dimensions_m": {"width": 5.0, "height": 16.0, "depth": 5.0},
+      "asset": "assets/lighthouse.glb",
+      "light": {
+        "type": "spot",
+        "position": [51, 27.2, -93],
+        "color_temperature_k": 2700,
+        "color": "#ffa757",
+        "relative_intensity": 6.0,
+        "halo_radius_m": 7.0,
+        "range_m": 180,
+        "animation": {"type": "rotating_beam", "period_sec": 14, "depth": 0.35}
+      },
+      "notes": "白い塔。灯は淡く、常時の灯りを残したまま緩やかに明滅する（depth = 明るさの変化幅）"
+    },
+    {
+      "id": "boardwalk",
+      "type": "boardwalk",
+      "map_label": "BOARDWALK",
+      "position": [-3.238, 15.415, -15.131],
+      "yaw_deg": 53.4,
+      "grounding": "deck",
+      "dimensions_m": {"width": 1.8, "height": 0.08, "depth": 0.18},
+      "asset": "assets/boardwalk_plank.glb",
+      "path_ref": {"t_start": 70, "t_end": 95, "width_m": 1.8},
+      "notes": "踏板1枚のアセットを camera_path の t=70..95 に沿って敷く。上面 = ground_y、下の地形は0.08m低い。先端は停止位置から0.9m先まで。position は敷き始め"
+    },
+    {
+      "id": "rotten_boat",
+      "type": "boat_wreck",
+      "map_label": "BOAT",
+      "position": [-29, 15.7, 0],
+      "yaw_deg": 65,
+      "grounding": "terrain",
+      "dimensions_m": {"width": 1.5, "height": 0.9, "depth": 4.2},
+      "asset": "assets/rotten_boat.glb",
+      "notes": "尾根に引き上げられ朽ちた小舟"
+    },
+    {
+      "id": "cairn_a",
+      "type": "cairn",
+      "map_label": "CAIRN",
+      "position": [-26.5, 15.5, 7.5],
+      "yaw_deg": 10,
+      "grounding": "terrain",
+      "dimensions_m": {"width": 0.9, "height": 1.3, "depth": 0.9},
+      "asset": "assets/cairn.glb"
+    },
+    {
+      "id": "cairn_b",
+      "type": "cairn",
+      "position": [-22, 15.6, -7],
+      "yaw_deg": 140,
+      "grounding": "terrain",
+      "dimensions_m": {"width": 0.7, "height": 0.9, "depth": 0.7},
+      "asset": "assets/cairn.glb"
+    },
+    {
+      "id": "cove_light_01",
+      "type": "paper_boat",
+      "position": [49, 0, -40],
+      "yaw_deg": 73,
+      "grounding": "floating",
+      "dimensions_m": {"width": 0.35, "height": 0.3, "depth": 0.6},
+      "asset": "assets/paper_boat.glb",
+      "bob": {"amplitude_m": 0.05, "period_sec": 5.2, "drift_m": 0.4},
+      "light": {
+        "type": "point",
+        "position": [49, 0.3, -40],
+        "color_temperature_k": 2200,
+        "color": "#ff9a4a",
+        "relative_intensity": 0.5,
+        "halo_radius_m": 1.2,
+        "range_m": 9,
+        "animation": {"type": "flicker", "period_sec": 2.6, "depth": 0.15}
+      }
+    },
+    {
+      "id": "cove_light_02",
+      "type": "lantern",
+      "position": [43, 0, -46],
+      "yaw_deg": 146,
+      "grounding": "floating",
+      "dimensions_m": {"width": 0.35, "height": 0.45, "depth": 0.35},
+      "asset": "assets/lantern.glb",
+      "bob": {"amplitude_m": 0.05, "period_sec": 6.1, "drift_m": 0.4},
+      "light": {
+        "type": "point",
+        "position": [43, 0.3, -46],
+        "color_temperature_k": 2200,
+        "color": "#ff9a4a",
+        "relative_intensity": 0.6,
+        "halo_radius_m": 1.2,
+        "range_m": 9,
+        "animation": {"type": "flicker", "period_sec": 3.05, "depth": 0.15}
+      }
+    },
+    {
+      "id": "cove_light_03",
+      "type": "paper_boat",
+      "map_label": "COVE LIGHTS",
+      "position": [49, 0, -50],
+      "yaw_deg": 219,
+      "grounding": "floating",
+      "dimensions_m": {"width": 0.35, "height": 0.3, "depth": 0.6},
+      "asset": "assets/paper_boat.glb",
+      "bob": {"amplitude_m": 0.05, "period_sec": 5.7, "drift_m": 0.4},
+      "light": {
+        "type": "point",
+        "position": [49, 0.3, -50],
+        "color_temperature_k": 2200,
+        "color": "#ff9a4a",
+        "relative_intensity": 0.5,
+        "halo_radius_m": 1.2,
+        "range_m": 9,
+        "animation": {"type": "flicker", "period_sec": 2.85, "depth": 0.15}
+      }
+    },
+    {
+      "id": "cove_light_04",
+      "type": "lantern",
+      "position": [59, 0, -37],
+      "yaw_deg": 292,
+      "grounding": "floating",
+      "dimensions_m": {"width": 0.35, "height": 0.45, "depth": 0.35},
+      "asset": "assets/lantern.glb",
+      "bob": {"amplitude_m": 0.05, "period_sec": 4.8, "drift_m": 0.4},
+      "light": {
+        "type": "point",
+        "position": [59, 0.3, -37],
+        "color_temperature_k": 2200,
+        "color": "#ff9a4a",
+        "relative_intensity": 0.55,
+        "halo_radius_m": 1.2,
+        "range_m": 9,
+        "animation": {"type": "flicker", "period_sec": 2.4, "depth": 0.15}
+      }
+    },
+    {
+      "id": "cove_light_05",
+      "type": "paper_boat",
+      "position": [56, 0, -57],
+      "yaw_deg": 5,
+      "grounding": "floating",
+      "dimensions_m": {"width": 0.35, "height": 0.3, "depth": 0.6},
+      "asset": "assets/paper_boat.glb",
+      "bob": {"amplitude_m": 0.05, "period_sec": 6.6, "drift_m": 0.4},
+      "light": {
+        "type": "point",
+        "position": [56, 0.3, -57],
+        "color_temperature_k": 2200,
+        "color": "#ff9a4a",
+        "relative_intensity": 0.45,
+        "halo_radius_m": 1.2,
+        "range_m": 9,
+        "animation": {"type": "flicker", "period_sec": 3.3, "depth": 0.15}
+      }
+    }
+  ],
+  "audio_zones": [
+    {"id": "rock_cut", "polygon_xz": [[-30, 60], [-3, 60], [-5, 34], [-12, 20.5], [-29, 23], [-27, 42]], "crossfade_m": 5.0, "notes": "岩壁に囲まれた区間"},
+    {"id": "grass_ridge", "polygon_xz": [[-29, 23], [-12, 20.5], [-10, 5], [-9, -3], [-20, -7], [-36, -6], [-38, 18]], "crossfade_m": 7.0},
+    {"id": "cape_edge", "polygon_xz": [[-9, -3], [2, -8], [22, -18], [22, -40], [-10, -40], [-20, -7]], "crossfade_m": 9.0, "notes": "海へ開けた砂利道と木道"}
+  ]
+}

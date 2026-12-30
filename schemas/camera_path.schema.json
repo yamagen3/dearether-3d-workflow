@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "camera_path.schema.json",
+  "title": "Camera Path",
+  "description": "歩行カメラパス。ground_y / position / target は指定の補間式でフレームごとに評価し、その上にヘッドボブを加算する。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scene_id", "duration_sec", "fps", "interpolation", "eye_height_m", "fov_axis", "aspect", "head_bob", "surface_segments", "keyframes", "footsteps"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
+    "scene_id": {"$ref": "#/$defs/id"},
+    "duration_sec": {"type": "number", "exclusiveMinimum": 0},
+    "fps": {"type": "integer"},
+    "interpolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "notes"],
+      "properties": {"method": {"const": "cubic_hermite_finite_difference"}, "notes": {"type": "string"}}
+    },
+    "eye_height_m": {"type": "number", "exclusiveMinimum": 0},
+    "fov_axis": {"const": "vertical"},
+    "aspect": {"type": "number", "exclusiveMinimum": 0},
+    "head_bob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertical_amplitude_m", "lateral_amplitude_m", "roll_amplitude_deg", "breathing_amplitude_m", "breathing_period_sec", "formula"],
+      "properties": {
+        "vertical_amplitude_m": {"type": "number", "minimum": 0, "maximum": 0.08},
+        "lateral_amplitude_m": {"type": "number", "minimum": 0, "maximum": 0.05},
+        "roll_amplitude_deg": {"type": "number", "minimum": 0, "maximum": 1},
+        "breathing_amplitude_m": {"type": "number", "minimum": 0},
+        "breathing_period_sec": {"type": "number", "exclusiveMinimum": 0},
+        "formula": {"type": "string"}
+      }
+    },
+    "surface_segments": {
+      "type": "array",
+      "description": "地形生成で歩行帯を塗り分ける時間割りと、区間名の表示用。足音の地表には使わない（footsteps.events の surface_weights を参照）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t_start", "t_end", "surface_id", "surface"],
+        "properties": {
+          "t_start": {"type": "number", "minimum": 0},
+          "t_end": {"type": "number", "exclusiveMinimum": 0},
+          "surface_id": {"$ref": "#/$defs/surface_id"},
+          "surface": {"$ref": "#/$defs/id"}
+        }
+      },
+      "minItems": 1
+    },
+    "keyframes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["t", "position", "target", "ground_y", "fov_deg", "speed_mps", "head_bob_intensity", "surface_id"],
+        "properties": {
+          "t": {"type": "number", "minimum": 0},
+          "position": {"$ref": "#/$defs/vec3", "description": "目の位置（ボブなし）。Y = ground_y + eye_height_m"},
+          "target": {"$ref": "#/$defs/vec3", "description": "注視点"},
+          "ground_y": {"type": "number", "description": "歩行面の標高（木道ではデッキ上面）"},
+          "fov_deg": {"type": "number", "minimum": 10, "maximum": 120},
+          "speed_mps": {"type": "number", "minimum": 0, "description": "水平歩行速度"},
+          "head_bob_intensity": {"type": "number", "minimum": 0, "maximum": 1},
+          "surface_id": {"$ref": "#/$defs/surface_id"},
+          "hold": {"type": "boolean", "description": "true なら接線0（静止キー）"},
+          "note": {"type": "string"}
+        }
+      },
+      "minItems": 2
+    },
+    "footsteps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "generation", "events"],
+      "properties": {
+        "mode": {"type": "string", "enum": ["baked_events", "generate"], "description": "baked_events: events を正とする / generate: generation の規則から実行時に生成"},
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seed",
+            "first_foot",
+            "first_phase",
+            "step_length_base_m",
+            "step_length_per_mps",
+            "min_speed_mps",
+            "stop_time",
+            "stance_half_width_m",
+            "lead_offset_m",
+            "intensity_by_speed",
+            "intensity_jitter",
+            "settle_step"
+          ],
+          "properties": {
+            "seed": {"type": "integer"},
+            "first_foot": {"type": "string", "enum": ["left", "right"]},
+            "first_phase": {"type": "number", "minimum": 0, "maximum": 1},
+            "step_length_base_m": {"type": "number", "exclusiveMinimum": 0},
+            "step_length_per_mps": {"type": "number", "minimum": 0},
+            "min_speed_mps": {"type": "number", "minimum": 0},
+            "stop_time": {"type": "number", "exclusiveMinimum": 0},
+            "stance_half_width_m": {"type": "number", "exclusiveMinimum": 0, "description": "体幹の中心線から左右それぞれの足までの距離"},
+            "lead_offset_m": {"type": "number", "minimum": 0, "description": "着地の瞬間、踏み出した足が体幹より進行方向へ先行する距離"},
+            "intensity_by_speed": {"$ref": "#/$defs/curve"},
+            "intensity_jitter": {"type": "number", "minimum": 0, "maximum": 1},
+            "settle_step": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["t", "intensity"],
+              "properties": {"t": {"type": "number", "minimum": 0}, "intensity": {"type": "number", "minimum": 0, "maximum": 1}}
+            },
+            "formula": {"type": "string"}
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t", "foot", "pivot_foot", "landing_pos", "pivot_pos", "left_foot_pos", "right_foot_pos",
+              "surface_id", "surface", "surface_weights", "on_boardwalk", "intensity", "stride_m"
+            ],
+            "properties": {
+              "t": {"type": "number", "minimum": 0, "description": "着地時刻"},
+              "foot": {"type": "string", "enum": ["left", "right"], "description": "踏み出して着地した足"},
+              "pivot_foot": {"type": "string", "enum": ["left", "right"], "description": "軸足（foot の反対）。この1歩の間は動かない"},
+              "landing_pos": {"$ref": "#/$defs/vec3", "description": "foot の新しい現在地。Y は踏板上なら踏板上面、それ以外は地形の標高"},
+              "pivot_pos": {"$ref": "#/$defs/vec3", "description": "軸足の現在地 = その足の前回の着地点"},
+              "left_foot_pos": {"$ref": "#/$defs/vec3", "description": "着地直後の左足の現在地"},
+              "right_foot_pos": {"$ref": "#/$defs/vec3", "description": "着地直後の右足の現在地"},
+              "intensity": {"type": "number", "minimum": 0, "maximum": 1},
+              "surface_id": {"$ref": "#/$defs/surface_id", "description": "landing_pos の座標で判定した支配的な地表"},
+              "surface": {"$ref": "#/$defs/id"},
+              "surface_weights": {
+                "type": "object",
+                "additionalProperties": false,
+                "description": "landing_pos での地表の重み {surface_id: 重み}。合計 1。0 の地表は省く",
+                "properties": {
+                  "1": {"$ref": "#/$defs/weight"}, "2": {"$ref": "#/$defs/weight"}, "3": {"$ref": "#/$defs/weight"}, "4": {"$ref": "#/$defs/weight"}
+                }
+              },
+              "on_boardwalk": {"type": "boolean", "description": "landing_pos が木道の踏板の上にあるか"},
+              "stride_m": {"type": "number", "minimum": 0, "description": "踏み出した足が動いた水平距離（同じ足の前回位置 → landing_pos）"}
+            }
+          }
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "vec3": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "正規座標系 [X東, Y上, Z南] (m)"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "curve": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+      "description": "[[入力, 値], ...] の区分線形カーブ。端の値を保持"
+    },
+    "surface_id": {"type": "integer", "minimum": 0, "maximum": 4, "description": "0 Water / 1 wet_rock / 2 damp_grass_soil / 3 wet_gravel / 4 weathered_wood"}
+  }
+}

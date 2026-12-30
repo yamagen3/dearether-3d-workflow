@@ -1,0 +1,42 @@
+# 取得した PBR テクスチャ（texture_sources.json / textures_manifest.json は追跡する）
+scenes/*/textures/*/*.jpg
+scenes/*/textures/*/*.png
+scenes/*/textures/*/*.exr
+
+# 作業プールの音声（pool_manifest.json は追跡する）
+scenes/*/audio_pool/**/*.wav
+scenes/*/audio_pool/**/*.flac
+
+# 生成したモデルと地形画像（terrain_spec.json は追跡する）
+scenes/*/assets/*.glb
+scenes/*/assets/*.fbx
+scenes/*/terrain/*.png
+
+# Three.js
+prototypes/threejs/node_modules/
+prototypes/threejs/dist/
+
+# UE5（landscape_import.json は追跡する）
+prototypes/ue5_lite/import_assets/*.png
+prototypes/ue5_lite/import_assets/*.glb
+prototypes/ue5_lite/DawnCapeLite/Intermediate/
+prototypes/ue5_lite/DawnCapeLite/Saved/
+prototypes/ue5_lite/DawnCapeLite/DerivedDataCache/
+prototypes/ue5_lite/DawnCapeLite/Binaries/
+
+# レンダリング・試聴出力
+outputs/
+
+# ローカル環境・キャッシュ
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.part
+
+# シークレット
+.env*
+.freesound_env
+*credentials*
+*token*.json
